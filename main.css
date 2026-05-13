@@ -1,0 +1,577 @@
+/* ============================================
+   FIFA NEWS — REDESIGNED CSS
+   Modern dark theme with red & gold accents
+   ============================================ */
+
+/* ---------- Google Fonts ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+/* ---------- CSS Variables ---------- */
+:root {
+  --bg-dark:      #0a0e1a;
+  --bg-card:      #111827;
+  --bg-card2:     #1a2235;
+  --accent-red:   #e63946;
+  --accent-gold:  #f4a10a;
+  --accent-blue:  #3b82f6;
+  --text-primary: #f1f5f9;
+  --text-muted:   #94a3b8;
+  --border:       rgba(255,255,255,0.08);
+  --radius:       14px;
+  --shadow:       0 8px 32px rgba(0,0,0,0.4);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ---------- Body ---------- */
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: rgba(10, 14, 26, 0.95) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.navbar h1 {
+  color: var(--accent-red) !important;
+  font-weight: 900;
+  font-size: 1.4rem !important;
+  letter-spacing: 2px;
+}
+
+.nav-link {
+  color: var(--text-muted) !important;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  padding: 6px 14px !important;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: var(--text-primary) !important;
+  background: rgba(230, 57, 70, 0.15);
+}
+
+.nav-link.active {
+  color: var(--accent-red) !important;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  min-height: 100vh;
+  padding: 0 !important;
+}
+
+/* ---------- Widget Boxes ---------- */
+.widget-box, .widget-box1 {
+  background: var(--bg-card2);
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  padding: 18px !important;
+  margin-bottom: 16px !important;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.widget-box:hover, .widget-box1:hover {
+  border-color: rgba(230, 57, 70, 0.3) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+}
+
+.widget-box h2, .widget-box h6 {
+  color: var(--text-primary) !important;
+  font-size: 0.85rem !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 14px !important;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+/* ---------- Weather ---------- */
+#weather {
+  font-size: 2.8rem !important;
+  font-weight: 900;
+  color: var(--accent-gold) !important;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+#weatherIcon {
+  width: 60px !important;
+  position: static !important;
+  bottom: auto !important;
+  right: auto !important;
+  padding: 0 !important;
+  filter: drop-shadow(0 3px 8px rgba(244,161,10,0.4));
+}
+
+#city {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+/* ---------- Currency ---------- */
+.currency-row, .d-flex.justify-content-between {
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 8px 12px !important;
+  margin-bottom: 8px;
+}
+
+.text-muted { color: var(--text-muted) !important; }
+.text-primary { color: var(--accent-blue) !important; }
+.text-success { color: #22c55e !important; }
+
+/* ---------- Live Badge ---------- */
+.live-badge {
+  color: var(--accent-red);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+/* ---------- News Cards Grid ---------- */
+#news {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  padding: 24px 16px;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--bg-card2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  height: auto !important;
+  width: auto !important;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.5) !important;
+  border-color: rgba(230, 57, 70, 0.4) !important;
+}
+
+.card-img-top {
+  height: 220px;
+  object-fit: cover;
+  border-bottom: 2px solid var(--accent-red);
+}
+
+.card-body { padding: 18px; }
+
+.card-title {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card .text-muted {
+  font-size: 0.75rem;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.card .btn-primary {
+  background: var(--accent-red) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  transition: 0.2s;
+}
+
+.card .btn-primary:hover {
+  background: #c0303c !important;
+  transform: translateY(-1px);
+}
+
+/* ---------- Section Title ---------- */
+.section-title, h1, h2, h3 {
+  color: var(--text-primary) !important;
+  font-weight: 700;
+}
+
+h2 {
+  border-left: 4px solid var(--accent-red) !important;
+  padding-left: 12px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Standings Table ---------- */
+#standing-results {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  margin: 28px 0;
+  letter-spacing: 1px;
+}
+
+.standings {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 40px;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+
+.standings thead {
+  background: linear-gradient(135deg, var(--accent-red), #b02030) !important;
+}
+
+.standings th {
+  padding: 14px 12px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #fff !important;
+  font-weight: 700;
+}
+
+.standings td {
+  padding: 12px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.standings tbody tr:nth-child(even) {
+  background: rgba(255,255,255,0.03);
+}
+
+.standings tbody tr:hover {
+  background: rgba(230, 57, 70, 0.1);
+  transition: 0.2s;
+  cursor: pointer;
+}
+
+.standings td:first-child {
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+/* ---------- Stats Tables ---------- */
+.table {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  border-radius: var(--radius);
+}
+
+.table-dark thead {
+  background: linear-gradient(135deg, #1e293b, #0f172a) !important;
+}
+
+.table-hover tbody tr:hover {
+  background: rgba(59, 130, 246, 0.1) !important;
+  color: var(--text-primary) !important;
+}
+
+th { color: var(--text-primary) !important; }
+td { color: var(--text-primary) !important; border-bottom: 1px solid var(--border) !important; }
+td:nth-child(2) { color: var(--text-muted) !important; font-weight: 500; }
+td:last-child { color: var(--accent-blue) !important; font-weight: 700; }
+
+/* ---------- Top Scorers Cards ---------- */
+.topscorers {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 10px;
+}
+
+.topscorers thead { display: none; }
+
+.topscorers tbody tr {
+  background: var(--bg-card2);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  transition: 0.3s ease;
+  border: 1px solid var(--border);
+}
+
+.topscorers tbody tr:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+  border-color: rgba(230, 57, 70, 0.3);
+}
+
+.topscorers td {
+  padding: 16px 14px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.topscorers td:first-child {
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: var(--accent-gold);
+}
+
+.topscorers td:nth-child(4) {
+  font-weight: 900;
+  color: var(--accent-red);
+  font-size: 1.1rem;
+}
+
+/* ---------- Live Matches ---------- */
+.match-card, .match {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s;
+}
+
+.match-card:hover, .match:hover {
+  border-color: rgba(230, 57, 70, 0.3);
+  background: rgba(230, 57, 70, 0.06);
+}
+
+.team { display: flex; align-items: center; gap: 10px; width: 35%; color: var(--text-primary); }
+.team.away { justify-content: flex-end; }
+.team img { width: 30px; height: 30px; }
+
+.score, .score-value {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--accent-gold);
+  letter-spacing: 3px;
+}
+
+.status, .status-label {
+  font-size: 0.7rem;
+  color: #22c55e;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* ---------- Live Dot ---------- */
+.dot {
+  height: 9px; width: 9px;
+  background: var(--accent-red);
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 8px;
+}
+
+.pulse { animation: pulse-red 1.5s infinite; }
+
+@keyframes pulse-red {
+  0%   { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7); }
+  70%  { box-shadow: 0 0 0 10px rgba(230, 57, 70, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(230, 57, 70, 0); }
+}
+
+/* ---------- League Dashboard ---------- */
+.league-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 24px;
+  direction: rtl;
+}
+
+.status-group h2 { color: var(--text-primary); border-color: var(--text-primary); }
+#liveSection h2 { color: var(--accent-red) !important; border-color: var(--accent-red) !important; }
+#finishedSection h2 { color: #22c55e !important; border-color: #22c55e !important; }
+
+.score-info { text-align: center; width: 30%; }
+.score-block { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; }
+
+.score-container {
+  background: rgba(244,161,10,0.1);
+  border: 1px solid var(--accent-gold);
+  border-radius: 8px;
+  min-width: 60px;
+  text-align: center;
+  padding: 4px 8px;
+}
+
+#score { white-space: nowrap; letter-spacing: 2px; }
+
+/* ---------- Filters ---------- */
+#filters {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: fit-content;
+  margin: 20px auto;
+  box-shadow: var(--shadow);
+}
+
+#filters input {
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.85rem;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  transition: 0.2s;
+}
+
+#filters input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+}
+
+#filters button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+#filters button:first-of-type {
+  background: var(--accent-blue);
+  color: white;
+}
+
+#filters button:first-of-type:hover { background: #2563eb; }
+
+#filters button:last-of-type {
+  background: rgba(255,255,255,0.1);
+  color: var(--text-primary);
+}
+
+#filters button:last-of-type:hover { background: rgba(255,255,255,0.18); }
+
+/* ---------- Stats Sort Buttons ---------- */
+.buttons {
+  background: var(--bg-card2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px;
+  height: auto !important;
+}
+
+.buttons:hover { transform: none; }
+
+.btn-goals, .btn-yellow, .btn-red {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  transform: none !important;
+  margin-top: 0 !important;
+}
+
+.btn-goals { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; }
+.btn-yellow { background: linear-gradient(135deg, #f4a10a, #d97706); color: white; border-radius: 10px !important; }
+.btn-red { background: linear-gradient(135deg, var(--accent-red), #b02030); color: white; }
+
+.btn-goals:hover { transform: translateY(-2px) !important; opacity: 0.9; }
+.btn-yellow:hover { transform: translateY(-2px) !important; opacity: 0.9; }
+.btn-red:hover { transform: translateY(-2px) !important; opacity: 0.9; }
+
+/* ---------- Footer ---------- */
+.card.bg-dark {
+  background: var(--bg-card) !important;
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+}
+
+.card-header {
+  background: linear-gradient(135deg, var(--accent-red), #b02030) !important;
+  color: white !important;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border: none !important;
+}
+
+blockquote p { color: var(--text-muted) !important; }
+.blockquote-footer { color: var(--text-muted) !important; }
+cite { color: var(--accent-blue) !important; }
+
+/* ---------- Images ---------- */
+img { border-radius: 4px; }
+td img { border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991px) {
+  aside { display: none !important; }
+  #news { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; padding: 16px; }
+}
+
+@media (max-width: 600px) {
+  #news { grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px; }
+  .standings th, .standings td { padding: 8px 6px; font-size: 0.75rem; }
+  #standing-results { font-size: 1.4rem; }
+  .topscorers td { padding: 12px 8px; font-size: 0.8rem; }
+  #filters { flex-direction: column; width: 90%; }
+  .buttons { flex-wrap: wrap; }
+}
+
+/* ---------- Utility ---------- */
+.text-white { color: var(--text-primary) !important; }
+.bg-dark { background: var(--bg-card) !important; }
+.shadow-sm { box-shadow: var(--shadow) !important; }
+.border { border-color: var(--border) !important; }
+.rounded { border-radius: var(--radius) !important; }
+.empty-msg { color: var(--text-muted); text-align: center; font-style: italic; padding: 20px; }
+.s { position: relative; bottom: 0 !important; }
+#topscorers-container, #cards-container { max-width: 100%; border: 1px solid var(--border) !important; border-radius: var(--radius) !important; background: var(--bg-card2); }
